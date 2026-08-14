@@ -1,0 +1,4 @@
+# Work artifacts — NOT tracked (huge extracted cars, repacked cars)
+work/
+repacked_resource.car
+*.car
