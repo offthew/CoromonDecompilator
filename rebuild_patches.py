@@ -2,11 +2,18 @@
 """
 rebuild_patches.py — rebuild patched .lu files for Coromon 1.5.4 modloader.
 
-The modloader port patches 4 files inside resource.car. Their .lua sources
-(edited from the decompiled game code) live in this folder; this script
-compiles them with the bundled Lua 5.1 compiler (tools/luac5.1.exe, Win32
-build — the Win64 build emits size_t=8 and is INCOMPATIBLE with the game's
-bytecode) and copies the results to the installer's Install/ folder.
+The modloader port patches 2 files inside resource.car (require_core.lu and
+require_specific.lu — the game's require lists with a tiny appended bootstrap
+hook that loads the modloader). Their .lua sources (edited from the
+decompiled game code) live in this folder; this script compiles them with the
+bundled Lua 5.1 compiler (tools/luac5.1.exe, Win32 build — the Win64 build
+emits size_t=8 and is INCOMPATIBLE with the game's bytecode) and copies the
+results to the installer's Install/ folder.
+
+NOTE: the title screen Mods button and mod-screen routing are NOT patched
+into the car anymore. They are injected at runtime by the modloader itself
+(Resources/mods/modLoader/modApi/uiHooks.lua), so no game screen source
+(titleScreen.lu / menuBuilder.lu) is shipped or patched.
 
 Usage:
     python rebuild_patches.py [source_dir] [installer_install_dir]
@@ -28,8 +35,6 @@ EXPECTED_HEADER = b"\x1bLuaQ\x00\x01\x04\x04\x04\x08\x00"
 PATCHES = {
     "classes.require_core.lua": "classes.require_core.lu",
     "classes.require_specific.lua": "classes.require_specific.lu",
-    "classes.modules.interface.menuBuilder.lua": "classes.modules.interface.menuBuilder.lu",
-    "classes.interface.screens.titleScreen.lua": "classes.interface.screens.titleScreen.lu",
 }
 
 
